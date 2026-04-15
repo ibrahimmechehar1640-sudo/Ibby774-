@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>abdisalams website</title>
+
+  <style>
+    body {
+      font-family: "Courier New", monospace;
+      background-color: black;
+      color: #00ff41;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+      position: relative;
+      z-index: 1;
+    }
+
+    h1, p {
+      color: #00ff41;
+      text-shadow: 0 0 6px #00ff41;
+    }
+
+    img {
+      width: 300px;
+      border-radius: 10px;
+      margin-top: 10px;
+      border: 2px solid #00ff41;
+      box-shadow: 0 0 10px #00ff41;
+    }
+
+    canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: -2;
+    }
+
+    .overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.55);
+      z-index: -1;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="overlay"></div>
+  <canvas id="matrix"></canvas>
+
+  <h1>this is an image i will show you</h1>
+
+  <p>
+   as i know you watch anime i thought why not
+  </p>
+
+  <img src="ilikechocolate.png" alt="some random photo i found in my files">
+
+  <p>
+   i wil send you the code by email and also by the way i did the background in a rush and its my firt time oding it on my own
+   i never learnt how yet hats why rate it please
+  </p>
+
+  <script>
+    const canvas = document.getElementById("matrix");
+    const ctx = canvas.getContext("2d");
+
+    canvas.height = window.innerHeight;
+    canvas.width = window.innerWidth;
+
+    const binary = "01";
+    const fontSize = 16;
+    const columns = canvas.width / fontSize;
+
+    const drops = [];
+
+    for (let x = 0; x < columns; x++) {
+      drops[x] = 1;
+    }
+
+    function draw() {
+      ctx.fillStyle = "rgba(0, 0, 0, 0.05)";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.fillStyle = "#00ff41";
+      ctx.font = fontSize + "px monospace";
+
+      for (let i = 0; i < drops.length; i++) {
+        const text = binary[Math.floor(Math.random() * binary.length)];
+        ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+        if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+          drops[i] = 0;
+        }
+
+        drops[i]++;
+      }
+    }
+
+    setInterval(draw, 35);
+  </script>
+
+</body>
+</html>
